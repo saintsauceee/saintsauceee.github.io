@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Instrument_Serif, Jost } from "next/font/google";
+import { Instrument_Serif, Jost } from "next/font/google";
+// Geist Mono is self-hosted: Google Fonts intermittently serves it via extension-less URLs that crash next/font at build time
+import { GeistMono as mono } from "geist/font/mono";
 import "./globals.css";
 
 const jost = Jost({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-jost" });
 const serif = Instrument_Serif({
   subsets: ["latin"], weight: "400", variable: "--font-instrument",
 });
-const mono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
   title: "Donghao Zeng",
