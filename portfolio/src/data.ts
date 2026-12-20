@@ -1,21 +1,21 @@
 export const EDUCATION: Education[] = [
     {
         school: "McGill University",
-        degree: "B.Sc. Computer Science",
-        period: "2023 – 2027",
+        degree: "B.Sc. Honours Computer Science",
+        period: "Expected 2028",
     },
 ]
 
 export const EXPERIENCES: Experience[] = [
     {
         company: "Roche",
-        role: "Applied AI Engineer Intern",
+        role: "Applied AI/ML Intern",
         period: "Sep 2026 – Present",
     },
     {
         company: "Mila – Quebec AI Institute",
-        role: "LLM Research Intern",
-        period: "Jan – Aug 2026",
+        role: "(AI) Research Engineer Intern",
+        period: "Jan 2026 – Present",
     },
     {
         company: "Digitech Payments",
@@ -26,5 +26,26 @@ export const EXPERIENCES: Experience[] = [
         company: "Group Imi",
         role: "Software Developer Intern",
         period: "Jul 2024 – May 2025",
+    },
+]
+
+export const PUBLICATIONS: Publication[] = [
+    {
+        title: "Cross-Modal Steering Vectors Exist Across Both Image and Text Generation",
+        authors: ["Donghao Zeng", "Nishant Subramani", "Tamar Rott Shaham", "Benno Krojer"],
+        venue: "ICLR",
+        year: "2027",
+        links: [
+            { label: "Paper", href: "https://arxiv.org/abs/2610.36269" },
+            { label: "Code", href: "https://github.com/saintsauceee/cross-modal-steering" },
+            { label: "Demo", href: "https://saintsauceee.github.io/unified-cm-steer-demo" },
+        ],
+    },
+]
+
+export const AWARDS: Award[] = [
+    {
+        title: "Science Undergraduate Research Award",
+        year: "2026",
     },
 ]

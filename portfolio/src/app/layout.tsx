@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { Jost } from "next/font/google";
+import { Geist_Mono, Instrument_Serif, Jost } from "next/font/google";
 import "./globals.css";
 
-const jost = Jost({ subsets: ["latin"], weight: ["400", "500"] });
+const jost = Jost({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-jost" });
+const serif = Instrument_Serif({
+  subsets: ["latin"], weight: "400", variable: "--font-instrument",
+});
+const mono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
   title: "Donghao Zeng",
@@ -15,8 +19,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={jost.className}>
-      <body>{children}</body>
+    <html lang="en" className={`${jost.variable} ${serif.variable} ${mono.variable}`}>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }
