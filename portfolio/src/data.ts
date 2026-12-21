@@ -11,21 +11,25 @@ export const EXPERIENCES: Experience[] = [
         company: "Roche",
         role: "Applied AI/ML Intern",
         period: "Sep 2026 – Present",
+        description: "Time Series Forecasting and Agentic AI for Business Analytics",
     },
     {
         company: "Mila – Quebec AI Institute",
         role: "(AI) Research Engineer Intern",
         period: "Jan 2026 – Present",
+        description: "Multimodal Interpretability and LLM Inference Optimization",
     },
     {
         company: "Digitech Payments",
         role: "Software Developer Intern",
         period: "Jul – Aug 2025",
+        description: "Agentic RAG for Customer Support",
     },
     {
         company: "Group Imi",
         role: "Software Developer Intern",
         period: "Jul 2024 – May 2025",
+        description: "Video Production Platform to Accelerate Content Creation Workflows",
     },
 ]
 

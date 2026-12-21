@@ -79,8 +79,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-function Entry({ title, subtitle, period, current, last }: {
-  title: string; subtitle?: string; period: string; current?: boolean; last?: boolean;
+function Entry({ title, subtitle, description, period, current, last }: {
+  title: string; subtitle?: string; description?: string; period: string; current?: boolean; last?: boolean;
 }) {
   return (
     <motion.li variants={fade} className="group relative grid grid-cols-[12px_1fr] gap-x-5">
@@ -105,7 +105,8 @@ function Entry({ title, subtitle, period, current, last }: {
             {period}
           </span>
         </div>
-        {subtitle && <span className="text-[15.5px] text-[var(--muted)]">{subtitle}</span>}
+        {subtitle && <span className="block text-[15.5px] text-[var(--muted)]">{subtitle}</span>}
+        {description && <p className="mt-0.5 text-[15px] leading-snug text-[var(--faint)]">{description}</p>}
       </div>
     </motion.li>
   );
@@ -129,7 +130,7 @@ export default function Home() {
         </motion.header>
 
         <motion.p variants={fade} className="text-[17px] leading-[1.65]">
-          Hi, I&apos;m Donghao. I&apos;m a computer science student at{" "}
+          Hey! I&apos;m a computer science student at{" "}
           <a className="u" href="https://www.mcgill.ca" target="_blank" rel="noopener noreferrer">McGill University</a>,
           currently working as an applied AI/ML intern at{" "}
           <a className="u" href="https://www.roche.com" target="_blank" rel="noopener noreferrer">Roche</a>.
@@ -143,7 +144,7 @@ export default function Home() {
         <Section title="Experience">
           <motion.ul variants={stagger} className="flex flex-col">
             {EXPERIENCES.map((exp, i) => (
-              <Entry key={exp.company} title={exp.company} subtitle={exp.role} period={exp.period}
+              <Entry key={exp.company} title={exp.company} subtitle={exp.role} description={exp.description} period={exp.period}
                 current={exp.period.endsWith("Present")} last={i === EXPERIENCES.length - 1} />
             ))}
           </motion.ul>
