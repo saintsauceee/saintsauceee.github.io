@@ -9,9 +9,15 @@ const serif = Instrument_Serif({
   subsets: ["latin"], weight: "400", variable: "--font-instrument",
 });
 
+const title = "Donghao Zeng";
+const description = "CS at McGill · AI research at Mila · Applied AI/ML at Roche";
+
 export const metadata: Metadata = {
-  title: "Donghao Zeng",
-  description: "Donghao Zeng — Computer Science student at McGill University",
+  metadataBase: new URL("https://saintsauceee.github.io"),
+  title,
+  description,
+  openGraph: { title, description, url: "/", siteName: title, type: "website" },
+  twitter: { card: "summary", title, description },
 };
 
 export default function RootLayout({

@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
-import { motion } from "framer-motion";
+import { MotionConfig, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { AWARDS, EDUCATION, EXPERIENCES, PUBLICATIONS } from "@/data";
 
@@ -114,69 +114,78 @@ function Entry({ title, subtitle, description, period, current, last }: {
 
 export default function Home() {
   return (
-    <main className="min-h-screen px-6 sm:px-10 py-16 sm:py-28">
-      <motion.div variants={stagger} initial="hidden" animate="show"
-        className="mx-auto max-w-[790px] flex flex-col gap-10">
+    // reducedMotion="user": respect the OS "reduce motion" setting (drops the slide, keeps the fade)
+    <MotionConfig reducedMotion="user">
+      <main className="min-h-screen px-6 sm:px-10 py-16 sm:py-28">
+        <motion.div variants={stagger} initial="hidden" animate="show"
+          className="mx-auto max-w-[790px] flex flex-col gap-10">
 
-        <motion.header variants={fade} className="flex flex-col gap-4">
-          <h1 className="font-serif text-[52px] sm:text-[64px] leading-[0.95] tracking-[-0.015em]">
-            <span className="marker">Donghao Zeng</span>
-          </h1>
-          <nav className="flex flex-wrap items-center gap-3 pt-1">
-            {LINKS.map(({ href, label }) => (
-              <Chip key={label} href={href} label={label} />
-            ))}
-          </nav>
-        </motion.header>
+          <motion.header variants={fade} className="flex flex-col gap-4">
+            <h1 className="font-serif text-[52px] sm:text-[64px] leading-[0.95] tracking-[-0.015em]">
+              <span className="marker">Donghao Zeng</span>
+            </h1>
+            <nav className="flex flex-wrap items-center gap-3 pt-1">
+              {LINKS.map(({ href, label }) => (
+                <Chip key={label} href={href} label={label} />
+              ))}
+            </nav>
+          </motion.header>
 
-        <motion.p variants={fade} className="text-[17px] leading-[1.65]">
-          Hey! I&apos;m a computer science student at{" "}
-          <a className="u" href="https://www.mcgill.ca" target="_blank" rel="noopener noreferrer">McGill University</a>,
-          currently working as an applied AI/ML intern at{" "}
-          <a className="u" href="https://www.roche.com" target="_blank" rel="noopener noreferrer">Roche</a>.
-          I&apos;m also an AI research engineer intern at{" "}
-          <a className="u" href="https://mila.quebec/en" target="_blank" rel="noopener noreferrer">Mila</a>,
-          and before that I did full-stack and cloud engineering at a couple of startups.
-        </motion.p>
+          <motion.div variants={fade} className="flex flex-col gap-3 text-[17px] leading-[1.65]">
+            <p>
+              Hey! I&apos;m a computer science student at{" "}
+              <a className="u" href="https://www.mcgill.ca" target="_blank" rel="noopener noreferrer">McGill University</a>,
+              currently working as an applied AI/ML intern at{" "}
+              <a className="u" href="https://www.roche.com" target="_blank" rel="noopener noreferrer">Roche</a>.
+              I&apos;m also an AI research engineer intern at{" "}
+              <a className="u" href="https://mila.quebec/en" target="_blank" rel="noopener noreferrer">Mila</a>,
+              and before that I did full-stack and cloud engineering at a couple of startups.
+            </p>
+            <p>
+              My interests span both software engineering and AI research, from distributed systems
+              and performance engineering to LLMs and understanding model internals.
+            </p>
+          </motion.div>
 
-        <motion.div variants={fade} className="squiggle" />
+          <motion.div variants={fade} className="squiggle" />
 
-        <Section title="Experience">
-          <motion.ul variants={stagger} className="flex flex-col">
-            {EXPERIENCES.map((exp, i) => (
-              <Entry key={exp.company} title={exp.company} subtitle={exp.role} description={exp.description} period={exp.period}
-                current={exp.period.endsWith("Present")} last={i === EXPERIENCES.length - 1} />
-            ))}
-          </motion.ul>
-        </Section>
+          <Section title="Experience">
+            <motion.ul variants={stagger} className="flex flex-col">
+              {EXPERIENCES.map((exp, i) => (
+                <Entry key={exp.company} title={exp.company} subtitle={exp.role} description={exp.description} period={exp.period}
+                  current={exp.period.endsWith("Present")} last={i === EXPERIENCES.length - 1} />
+              ))}
+            </motion.ul>
+          </Section>
 
-        <Section title="Publications">
-          <motion.ul variants={stagger} className="flex flex-col gap-6">
-            {PUBLICATIONS.map((pub) => (
-              <PublicationEntry key={pub.title} pub={pub} />
-            ))}
-          </motion.ul>
-        </Section>
+          <Section title="Publications">
+            <motion.ul variants={stagger} className="flex flex-col gap-6">
+              {PUBLICATIONS.map((pub) => (
+                <PublicationEntry key={pub.title} pub={pub} />
+              ))}
+            </motion.ul>
+          </Section>
 
-        <Section title="Education">
-          <motion.ul variants={stagger} className="flex flex-col">
-            {EDUCATION.map((edu, i) => (
-              <Entry key={edu.school} title={edu.school} subtitle={edu.degree} period={edu.period}
-                last={i === EDUCATION.length - 1} />
-            ))}
-          </motion.ul>
-        </Section>
+          <Section title="Education">
+            <motion.ul variants={stagger} className="flex flex-col">
+              {EDUCATION.map((edu, i) => (
+                <Entry key={edu.school} title={edu.school} subtitle={edu.degree} period={edu.period}
+                  last={i === EDUCATION.length - 1} />
+              ))}
+            </motion.ul>
+          </Section>
 
-        <Section title="Awards">
-          <motion.ul variants={stagger} className="flex flex-col">
-            {AWARDS.map((award, i) => (
-              <Entry key={award.title} title={award.title} period={award.year}
-                last={i === AWARDS.length - 1} />
-            ))}
-          </motion.ul>
-        </Section>
+          <Section title="Awards">
+            <motion.ul variants={stagger} className="flex flex-col">
+              {AWARDS.map((award, i) => (
+                <Entry key={award.title} title={award.title} period={award.year}
+                  last={i === AWARDS.length - 1} />
+              ))}
+            </motion.ul>
+          </Section>
 
-      </motion.div>
-    </main>
+        </motion.div>
+      </main>
+    </MotionConfig>
   );
 }
